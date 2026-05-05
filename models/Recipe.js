@@ -1,42 +1,47 @@
 const mongoose = require('mongoose');
 
-const ingerdientsSchema = new mongoose.Schema({
-    name: { type: String, required: true },
-    amount: { type: Number },
-    unit: { type: Numbe },
+const ingredientsSchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: true
+    },
+    amount: Number,
+    unit: Number
 })
 
 const recipeSchema = new mongoose.Schema({
     title: {
         type: String,
-        unique: true,
+        required: true
     },
     category: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Category',
+        ref: 'Category'
     },
-    ingredients: [ingerdientsSchema],
+    ingredients: [ingredientsSchema],
     steps: [String],
     cookingTime: Number,
     servings:{
         type: Number,
-        default: 4,
+        default: 4
     },
-    difficulty:{
-        type: Number,
-        enum: ["easy", "medium", "hard"]
+    difficulty: {
+        type: String,
+        enum : ['easy', 'medium', 'hard']
     },
     isVegetarian:{
-        type: Boolean,
+        type:Boolean,
         default: false
     },
-    rating:{
-        type: Number,
-        min: 1,
-        max: 5
+    number: {
+        type:Number,
+        min:1,
+        max:5
     }
 
-}, {timestemps: true});
+}, {timestamps: true});
 
-module.exports = mongoose.model('Category', categorySchema);
-function connectDB() {}
+
+const Recipe = mongoose.model('Recipe', recipeSchema);
+
+module.exports = Recipe;
